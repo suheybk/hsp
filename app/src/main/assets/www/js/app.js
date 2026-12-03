@@ -268,7 +268,8 @@ function viewStd(id) {
     + '<p>' + esc(pick(s.desc)) + '</p>'
     + (s.publisher ? '<div class="pub">' + esc(t('publisher')) + ': <span dir="ltr">' + esc(s.publisher) + '</span></div>' : '') + '</div>';
   html += '<div class="actions">';
-  if (s.page) html += '<button class="btn primary" data-get="' + s.id + '">&#8681; ' + esc(t('getPdf')) + '</button>';
+  if (s.trPdf) html += '<button class="btn primary" data-tr="' + s.id + '">&#8681; ' + esc(t('getTr')) + '</button>';
+  if (s.page) html += '<button class="btn' + (s.trPdf ? '' : ' primary') + '" data-get="' + s.id + '">&#8681; ' + esc(t('getPdf')) + '</button>';
   if (s.online) html += '<button class="btn" data-online="' + s.id + '">' + esc(t('readOnline')) + '</button>';
   html += '<button class="btn' + (s.page ? '' : ' primary') + '" data-import="' + s.id + '">' + esc(t('importPdf')) + '</button></div>';
   if (s.page) html += '<div class="hint">' + esc(t('getPdfHint')) + '</div>';
@@ -378,6 +379,13 @@ document.addEventListener('click', (e) => {
     return;
   }
   if (d.std) { location.hash = 's/' + d.std; return; }
+  if (d.tr) {
+    const s = findStd(d.tr);
+    if (N && N.downloadPdf) N.downloadPdf(s.id, s.trPdf);
+    else if (N) N.openBrowser(s.id, s.trPdf);
+    else window.open(s.trPdf, '_blank', 'noopener');
+    return;
+  }
   if (d.get) { const s = findStd(d.get); if (N) N.openBrowser(s.id, s.page); else window.open(s.page, '_blank', 'noopener'); return; }
   if (d.online) { const s = findStd(d.online); if (N) N.openBrowser(s.id, s.online); else window.open(s.online, '_blank', 'noopener'); return; }
   if (d.import) { if (N) N.importPdf(d.import); else toast(t('noNative')); return; }

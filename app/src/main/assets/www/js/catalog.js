@@ -1,12 +1,13 @@
 // Catalogue of the standards. Titles are the publishers' own; the Turkish and Arabic
 // titles and all descriptions are our own short summaries. No handbook text is included.
-// `online` = read-online page, `page` = the publisher's official download page.
+// `online` = read-online page, `page` = the publisher's official download page,
+// `trPdf` = the publisher's own Turkish edition, where one exists.
 
 export const CATALOG = [
   {
     id: 'sphere', abbr: 'Sphere', color: '#0E6B5C',
     official: 'The Sphere Handbook: Humanitarian Charter and Minimum Standards in Humanitarian Response',
-    title: { tr: 'Sphere El Kitabı', en: 'The Sphere Handbook', ar: 'دليل اسفير' },
+    title: { tr: 'Sphere Rehberi', en: 'The Sphere Handbook', ar: 'دليل اسفير' },
     publisher: 'Sphere',
     desc: {
       tr: 'İnsani Şart, Koruma İlkeleri ve su-sanitasyon-hijyen, gıda güvenliği ve beslenme, barınma ve sağlık alanlarındaki asgari standartlar.',
@@ -15,6 +16,7 @@ export const CATALOG = [
     },
     online: 'https://handbook.hspstandards.org/en/sphere/',
     page: 'https://www.spherestandards.org/handbook/editions/',
+    trPdf: 'https://www.spherestandards.org/wp-content/uploads/Sphere-Handbook-2018-Turkish.pdf',
   },
   {
     id: 'chs', abbr: 'CHS', color: '#B5651D',
@@ -27,7 +29,7 @@ export const CATALOG = [
       ar: 'الالتزامات التي تتعهد بها المنظمات والعاملون من أجل عمل إنساني جيد وخاضع للمساءلة.',
     },
     online: 'https://handbook.spherestandards.org/chs',
-    page: 'https://www.corehumanitarianstandard.org/',
+    page: 'https://www.corehumanitarianstandard.org/languages',
   },
   {
     id: 'cpms', abbr: 'CPMS', color: '#C0392B',

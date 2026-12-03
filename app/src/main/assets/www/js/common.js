@@ -19,6 +19,7 @@ const S = {
   publisher: { tr: 'Yayıncı', en: 'Publisher', ar: 'الناشر' },
   readOnline: { tr: 'Çevrimiçi oku', en: 'Read online', ar: 'اقرأ على الإنترنت' },
   getPdf: { tr: 'Resmî sayfadan PDF indir', en: 'Get the PDF from the official page', ar: 'نزّل الملف من الصفحة الرسمية' },
+  getTr: { tr: 'Resmî Türkçe baskıyı indir', en: 'Download the official Turkish edition', ar: 'نزّل الطبعة التركية الرسمية' },
   importPdf: { tr: 'Cihazdan PDF ekle', en: 'Add a PDF from this device', ar: 'أضف ملف PDF من الجهاز' },
   getPdfHint: {
     tr: 'Resmî sayfa açılır. Oradaki PDF bağlantısına dokunduğunuzda dosya bu kütüphaneye kaydedilir ve internetsiz okunur.',

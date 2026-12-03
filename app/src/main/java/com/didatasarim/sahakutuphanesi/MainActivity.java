@@ -697,6 +697,21 @@ public class MainActivity extends Activity {
             });
         }
 
+        /** Saves a PDF from a known publisher address straight into the library. */
+        @JavascriptInterface
+        public void downloadPdf(final String stdId, final String url) {
+            if (stdId == null || !STD_ID.matcher(stdId).matches() || !isHttps(url)) {
+                return;
+            }
+            main.post(new Runnable() {
+                @Override
+                public void run() {
+                    String ua = appView.getSettings().getUserAgentString();
+                    startDownload(stdId, url, ua, URLUtil.guessFileName(url, null, "application/pdf"));
+                }
+            });
+        }
+
         @JavascriptInterface
         public void importPdf(final String stdId) {
             if (stdId == null || !STD_ID.matcher(stdId).matches()) {
@@ -756,7 +771,7 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public String version() {
-            return "0.1.0";
+            return "0.1.1";
         }
     }
 
