@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand">#0E4D4A</color>
+    <color name="sand">#F6F1E7</color>
+    <color name="accent">#E0A526</color>
+    <style name="AppTheme" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:colorPrimary">@color/brand</item>
+        <item name="android:colorPrimaryDark">@color/brand</item>
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:windowBackground">@color/brand</item>
+    </style>
+</resources>

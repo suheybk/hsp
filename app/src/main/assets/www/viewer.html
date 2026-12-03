@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self' blob: data:">
+<title>Saha Kütüphanesi</title>
+<link rel="stylesheet" href="vendor/pdfjs/web/pdf_viewer.css">
+<link rel="stylesheet" href="css/viewer.css">
+</head>
+<body>
+<header id="bar">
+  <button id="back" class="ib">&#8592;</button>
+  <div id="title"></div>
+  <button id="bFind" class="ib">&#8981;</button>
+  <button id="bToc" class="ib">&#9776;</button>
+  <button id="bMark" class="ib">&#9734;</button>
+</header>
+<div id="findbar" hidden>
+  <input id="fq" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false">
+  <span id="fcount"></span>
+  <button id="fPrev" class="ib dark">&#8593;</button>
+  <button id="fNext" class="ib dark">&#8595;</button>
+  <button id="fClose" class="ib dark">&#10005;</button>
+</div>
+<div id="progress"><i></i></div>
+<div id="stage">
+  <div id="container"><div id="pdfv" class="pdfViewer"></div></div>
+  <div id="msg" hidden></div>
+</div>
+<footer id="foot">
+  <button id="pPrev" class="ib dark">&#8249;</button>
+  <button id="pNum"></button>
+  <button id="pNext" class="ib dark">&#8250;</button>
+  <span class="sp"></span>
+  <button id="zOut" class="ib dark">&#8722;</button>
+  <button id="zIn" class="ib dark">+</button>
+</footer>
+<aside id="toc" hidden><div class="panel"><div class="ph"><b id="tocTitle"></b><button id="tocClose" class="ib dark">&#10005;</button></div><div id="tocList"></div></div></aside>
+<div id="sheet" hidden></div>
+<div id="toast" hidden></div>
+<script type="module" src="js/viewer.js"></script>
+</body>
+</html>
